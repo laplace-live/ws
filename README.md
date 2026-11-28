@@ -81,9 +81,10 @@ keep.addEventListener("DANMU_MSG", ({ data }) => console.log(data.msg_id));
 ### Slim browser build
 
 `@laplace.live/ws/slim` is the browser build without the bundled brotli
-decoder (about 190 KB smaller). Protover 2 (zlib) works out of the box through
-the native `DecompressionStream`; protover 3 (brotli) frames need a
-`brotliDecompress` function. On bilibili live pages the player exposes one:
+decoder (about 190 KB smaller). It defaults to protover 2 (zlib), decoded
+through the native `DecompressionStream`; passing a `brotliDecompress` function
+switches the default to protover 3 (brotli). On bilibili live pages the player
+exposes one:
 
 ```typescript
 import { LiveWS } from "@laplace.live/ws/slim";

@@ -24,7 +24,8 @@ export type LiveOptions = {
   buvid?: string
   /**
    * Brotli decompressor for protover 3 frames, replacing the built-in one.
-   * `@laplace.live/ws/slim` bundles no brotli decoder, so it needs this to decode protover 3 frames.
+   * `@laplace.live/ws/slim` bundles no brotli decoder, so it needs this to decode protover 3 frames
+   * (and defaults to protover 2 without it).
    */
   brotliDecompress?: (data: Uint8Array<ArrayBuffer>) => Uint8Array | Promise<Uint8Array>
 }

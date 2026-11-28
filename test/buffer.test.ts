@@ -3,6 +3,7 @@ import { brotliCompressSync, deflateSync } from 'node:zlib'
 
 import { encoder, makeDecoder } from '../src/buffer.ts'
 import { inflates } from '../src/inflate/node.ts'
+import { inflateAsync } from '../src/inflate/web.ts'
 import { BROTLI_DANMU_MSG_HEX, ZLIB_DANMU_MSG_HEX } from './const.ts'
 
 const textEncoder = new TextEncoder()
@@ -213,5 +214,22 @@ describe('encoder ↔ decoder round-trip', () => {
 
     expect(packs).toHaveLength(1)
     expect(packs[0].protocol).toBe(1)
+  })
+})
+
+// -----------------------------------------------------------------------------
+
+describe('web inflateAsync', () => {
+  test('a corrupt zlib body rejects once, with no stray unhandled rejections', async () => {
+    const stray: unknown[] = []
+    const onRejection = (reason: unknown) => stray.push(reason)
+    process.on('unhandledRejection', onRejection)
+    try {
+      await expect(inflateAsync(new Uint8Array([0xde, 0xad, 0xbe, 0xef]))).rejects.toThrow()
+      await Bun.sleep(10)
+      expect(stray).toEqual([])
+    } finally {
+      process.off('unhandledRejection', onRejection)
+    }
   })
 })
