@@ -4,6 +4,7 @@
  *
  * - **Node / Bun**: backed by `node:zlib` (`inflate` + `brotliDecompress`).
  * - **Browser**: backed by native `DecompressionStream` (inflate) + a bundled JS Brotli decoder.
+ * - **Slim browser**: native `DecompressionStream` (inflate) only; Brotli comes from the `brotliDecompress` option.
  */
 export type Inflates = {
   inflateAsync: (b: Uint8Array<ArrayBuffer>) => Uint8Array | Promise<Uint8Array>
