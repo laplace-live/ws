@@ -1,5 +1,11 @@
 # @laplace.live/ws
 
+## 8.2.0
+
+### Minor Changes
+
+- d28c613: Add `@laplace.live/ws/slim`, a browser build without the bundled brotli decoder (about 190 KB smaller), and a `brotliDecompress` option to supply one. Slim connects with protover 2 (zlib) unless `brotliDecompress` is given. Existing entry points behave as before.
+
 ## 8.1.1
 
 ### Patch Changes
