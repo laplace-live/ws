@@ -22,6 +22,11 @@ export type LiveOptions = {
   uid?: number
   /** Browser unique visitor ID used for risk-control tracking. */
   buvid?: string
+  /**
+   * Brotli decompressor for protover 3 frames, replacing the built-in one.
+   * Required by `@laplace.live/ws/slim`, which bundles no brotli decoder.
+   */
+  brotliDecompress?: (data: Uint8Array<ArrayBuffer>) => Uint8Array | Promise<Uint8Array>
 }
 
 /**
@@ -77,6 +82,7 @@ export class Live extends LaplaceEventTarget {
       authBody,
       uid = 0,
       buvid,
+      brotliDecompress,
     }: { send: (data: Uint8Array<ArrayBuffer>) => void; close: () => void } & LiveOptions
   ) {
     if (typeof roomid !== 'number' || Number.isNaN(roomid)) {
@@ -98,7 +104,7 @@ export class Live extends LaplaceEventTarget {
       this.dispatchEvent(new Event('close'))
     }
 
-    const decode = makeDecoder(inflates)
+    const decode = makeDecoder(brotliDecompress ? { ...inflates, brotliDecompressAsync: brotliDecompress } : inflates)
 
     this.addEventListener<Uint8Array>('message', async e => {
       const buffer = e.data

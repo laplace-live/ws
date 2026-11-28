@@ -8,7 +8,7 @@ A modern, web-standard rewrite of [bilibili-live-ws](https://github.com/simon300
 - Web-standard `EventTarget`/`Event` instead of Node.js `EventEmitter` — use `addEventListener` / `removeEventListener` instead of `.on()` / `.once()`
 - Native `WebSocket` API directly — no `isomorphic-ws` or `ws` dependencies
 - Typed `addEventListener` via `LiveEventMap` with `@laplace.live/internal` types
-- Conditional `exports` field with `./server`, `./client`, `./browser` sub-path exports
+- Conditional `exports` field with `./server`, `./client`, `./browser`, `./slim` sub-path exports
 
 ## Install
 
@@ -76,6 +76,24 @@ import { KeepLiveWS } from "@laplace.live/ws";
 const keep = new KeepLiveWS(25034104, { key: "...", address: "wss://..." });
 keep.addEventListener("heartbeat", ({ data }) => console.log("Online:", data));
 keep.addEventListener("DANMU_MSG", ({ data }) => console.log(data.msg_id));
+```
+
+### Slim browser build
+
+`@laplace.live/ws/slim` is the browser build without the bundled brotli
+decoder (about 190 KB smaller). Protover 2 (zlib) works out of the box through
+the native `DecompressionStream`; protover 3 (brotli) frames need a
+`brotliDecompress` function. On bilibili live pages the player exposes one:
+
+```typescript
+import { LiveWS } from "@laplace.live/ws/slim";
+
+const live = new LiveWS(25034104, {
+  key: "...",
+  address: "wss://...",
+  // The player's decoder returns an Int8Array
+  brotliDecompress: (data) => new Uint8Array(window.BrotliDecode(data).buffer),
+});
 ```
 
 ### TCP (Node.js / Bun only)
