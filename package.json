@@ -33,7 +33,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "scripts": {
     "build": "tsdown",
@@ -57,7 +58,7 @@
     "tcp"
   ],
   "author": "simon3000 <simon3000@163.com>",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/laplace-live/ws/issues"
   },

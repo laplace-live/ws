@@ -153,4 +153,4 @@ it to `authBody` or `send`.
 
 ## License
 
-MIT
+Apache-2.0 ([LICENSE](LICENSE)). Third-party notices: [NOTICE](NOTICE).
